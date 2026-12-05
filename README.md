@@ -49,3 +49,7 @@ Variables opcionales: `PORT` (puerto, 3600), `ING360_DATA` (carpeta de datos), `
 
 ### Modelo de datos
 `usuarios` · `obras` · `categorias` (gasto/ingreso) · `gastos` · `depositos` · `presupuestos` (periodo, obra, categoría) · `bitacora`
+
+## Integración continua
+
+Cada push y pull request a `develop` o `master` ejecuta [`.github/workflows/ci.yml`](.github/workflows/ci.yml) en GitHub Actions con Node.js 22 y 24: instala dependencias con `npm ci`, revisa la sintaxis, corre `npm test` y verifica que el servidor arranque. Los resultados se ven en la pestaña **Actions** del repositorio.
