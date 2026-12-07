@@ -6,7 +6,7 @@ Aplicación web para **Ingeniería Electromecánica 360** que reemplaza el "Info
 
 Requisito: **Node.js 22.5 o superior** (https://nodejs.org, versión LTS). No necesita instalar ninguna base de datos.
 
-- **Windows:** doble clic en `Iniciar Ing360.bat`.
+- **Windows:** doble clic en `Iniciar Ing360.bat`. Si no tienes Node.js (o tu versión es menor a 22.5), te ofrece instalarlo automáticamente con winget.
 - **macOS / Linux:** `./iniciar.sh`
 - **Manual:** `npm install` y luego `npm start`.
 
