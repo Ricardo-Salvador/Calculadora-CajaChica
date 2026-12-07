@@ -77,8 +77,6 @@ Aplicación web de tres capas que corre en un solo proceso de Node.js:
 6. [Contribución](#contribución)
 7. [Roadmap](#roadmap)
 
-> La documentación ampliada (manuales con capturas de pantalla y preguntas frecuentes) puede publicarse en la [Wiki del repositorio](https://github.com/Ricardo-Salvador/calculadora-cajachica/wiki), usando estas mismas secciones como páginas.
-
 ---
 
 ## Requerimientos
@@ -108,7 +106,6 @@ No hay dependencias de desarrollo: las pruebas usan el ejecutor nativo `node:tes
 
 | Requisito | Versión |
 |---|---|
-| Java | **No se requiere.** Todo el sistema está hecho en JavaScript. |
 | Node.js | **22.5 o superior** (se recomienda la LTS vigente; la CI prueba con 22 y 24). |
 | npm | 10 o superior (incluido con Node.js). |
 | Navegador | Chrome, Edge, Firefox o Safari recientes, en computadora o celular. |
@@ -162,15 +159,6 @@ No hay dependencias de desarrollo: las pruebas usan el ejecutor nativo `node:tes
 └── .github/workflows/   Integración continua (GitHub Actions)
 ```
 
-### Cómo ejecutar pruebas manualmente
-
-**Pruebas automáticas** (usan una base de datos temporal y no tocan tus datos):
-
-```bash
-npm test
-```
-
-Cubren el inicio de sesión, la importación del Excel real de la semana 19 y el cuadre de la caja chica ($46,447.53), la exportación de Excel, las validaciones, los presupuestos y los permisos por rol. Las mismas pruebas corren en GitHub Actions en cada push y pull request a `develop` y `master`.
 
 **Prueba manual de punta a punta** (lista de verificación):
 
@@ -214,22 +202,6 @@ Es la opción recomendada, porque la base de datos y los comprobantes quedan en 
 
 5. Los demás equipos de la red entran por `http://IP-del-servidor:3600`. Abre el puerto 3600 en el firewall.
 6. Programa un respaldo diario de la carpeta `data/`.
-
-### Implementación en la nube
-
-**Nube con disco persistente (Render, Railway o un VPS).** Los pasos son los de la producción local, en un servidor en la nube. Define `ING360_DATA` apuntando al disco persistente y `ING360_SECRET` con una llave propia, y pon HTTPS delante (Render y Railway lo incluyen; en un VPS se usa Caddy o Nginx).
-
-**Heroku.** La aplicación funciona sin cambios de código: Heroku detecta Node.js por `package.json`, respeta `engines.node` y ejecuta `npm start` con el `PORT` que asigna.
-
-```bash
-heroku login
-heroku create ing360-empresa
-heroku config:set ING360_SECRET="$(openssl rand -hex 32)" ING360_ADMIN_PASSWORD="UnaClaveSegura2026"
-git push heroku master
-heroku open
-```
-
-> ⚠️ El disco de Heroku es efímero: se borra en cada despliegue y en el reinicio diario. Con la versión actual (SQLite en disco) **se perderían los datos y los comprobantes**, así que Heroku solo sirve para demostraciones hasta que se haga la migración a PostgreSQL del [Roadmap](#roadmap).
 
 ---
 
@@ -386,7 +358,6 @@ Pulsa **Aplicar** para ver los resultados. Al pie de la tabla aparece el número
 
 #### 7. Informe semanal y caja chica
 
-Es el equivalente al "Informe de Gastos" de Excel.
 
 1. Entra a **Informe semanal**. Se abre la semana actual (de lunes a domingo).
 2. Cambia de semana con **◀** y **▶**, escribe el año y el número de semana y pulsa **Ver**, o vuelve con **Semana actual**.
