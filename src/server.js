@@ -391,7 +391,24 @@ app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
 });
 
 const PORT = Number(process.env.PORT) || 3600;
+function abrirNavegador(url) {
+  const { spawn } = require('node:child_process');
+  const [cmd, args] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
+  try { spawn(cmd, args, { stdio: 'ignore', detached: true }).on('error', () => {}).unref(); } catch { /* sin navegador */ }
+}
 if (require.main === module) {
-  app.listen(PORT, () => console.log(`Ing 360 listo en http://localhost:${PORT}`));
+  const server = app.listen(PORT, () => {
+    const url = `http://localhost:${PORT}`;
+    console.log(`Ing 360 listo en ${url}`);
+    if (process.env.ING360_OPEN) abrirNavegador(url);
+  });
+  server.on('error', (e) => {
+    if (e.code === 'EADDRINUSE') {
+      console.error(`\n  El puerto ${PORT} ya está en uso. Probablemente Ing 360 ya está abierto en otra ventana:`);
+      console.error(`  entra a http://localhost:${PORT} o cierra la otra ventana. También puedes usar otro puerto (PORT=3700).\n`);
+      if (process.env.ING360_OPEN) abrirNavegador(`http://localhost:${PORT}`);
+    } else console.error(e);
+    process.exitCode = 1;
+  });
 }
 module.exports = app;
